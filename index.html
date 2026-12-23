@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>UKM TECHCODE</title>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <div class="nav-left">
+            <div class="nav-left-logo">
+                <img src="/logo_ukm.png" alt="" srcset="">
+            </div>
+            <div class="nav-left-title">
+                <h1>UKM TECHCODE</h1>
+            </div>
+        </div>
+        <div class="nav-right">
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="container">
+        <div class="chart">
+            <div class="chart-left">
+                <canvas id="myChart1"></canvas>
+            </div>
+            <div class="chart-right">
+                <canvas id="myChart2"></canvas>
+            </div>
+        </div>
+        <div class="content">
+            <div class="content-title">
+                <h2>PELATIHAN</h2>
+            </div>
+            <div class="content-body">
+                <img src="/pelatihan.png" alt="" srcset="">
+                <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
+                    industry's standard dummy text ever since 1966, when designers at Letraset and James Mosley, the
+                    librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to
+                    make dummy text for Letraset's Body Type sheets. It has survived not only many decades, but also the
+                    leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to
+                    these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft
+                    Word including versions of Lorem Ipsum.</p>
+                <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
+                    industry's standard dummy text ever since 1966, when designers at Letraset and James Mosley, the
+                    librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to
+                    make dummy text for Letraset's Body Type sheets. It has survived not only many decades, but also the
+                    leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to
+                    these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft
+                    Word including versions of Lorem Ipsum.</p>
+            </div>
+        </div>
+        <div class="content">
+            <div class="content-title">
+                <h2>DISKUSI RUTIN</h2>
+            </div>
+            <div class="content-body">
+                <img src="/diskusi.png" alt="" srcset="">
+                <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
+                    industry's standard dummy text ever since 1966, when designers at Letraset and James Mosley, the
+                    librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to
+                    make dummy text for Letraset's Body Type sheets. It has survived not only many decades, but also the
+                    leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to
+                    these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft
+                    Word including versions of Lorem Ipsum.</p>
+                <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
+                    industry's standard dummy text ever since 1966, when designers at Letraset and James Mosley, the
+                    librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to
+                    make dummy text for Letraset's Body Type sheets. It has survived not only many decades, but also the
+                    leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to
+                    these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft
+                    Word including versions of Lorem Ipsum.</p>
+            </div>
+        </div>
+        <div class="box-content">
+            <div class="box">
+                <h4>BOX CONTENT 1</h4>
+                <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
+                    industry's standard dummy text ever since 1966, when designers at Letraset and James Mosley, the
+                    librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to
+                    make dummy text for Letraset's Body Type sheets. It has survived not only many decades, but also the
+                    leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to
+                    these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft
+                    Word including versions of Lorem Ipsum.</p>
+            </div>
+            <div class="box">
+                <h4>BOX CONTENT 2</h4>
+                <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
+                    industry's standard dummy text ever since 1966, when designers at Letraset and James Mosley, the
+                    librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to
+                    make dummy text for Letraset's Body Type sheets. It has survived not only many decades, but also the
+                    leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to
+                    these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft
+                    Word including versions of Lorem Ipsum.</p>
+
+            </div>
+            <div class="box">
+                <h4>BOX CONTENT 3</h4>
+                <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
+                    industry's standard dummy text ever since 1966, when designers at Letraset and James Mosley, the
+                    librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to
+                    make dummy text for Letraset's Body Type sheets. It has survived not only many decades, but also the
+                    leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to
+                    these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft
+                    Word including versions of Lorem Ipsum.</p>
+
+            </div>
+        </div>
+    </div>
+    <div class="footer">
+        <p>&copy; 2023 UKM TECHCODE. All rights reserved.</p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        const ctx = document.getElementById('myChart1');
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Red', 'Blue', 'Yellow', 'Green', 'Purple', 'Orange'],
+                datasets: [{
+                    label: '# of Votes',
+                    data: [12, 19, 3, 5, 2, 3],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        const cty = document.getElementById('myChart2');
+
+        new Chart(cty, {
+            type: 'bubble',
+            data: {
+                labels: ['Red', 'Blue', 'Yellow', 'Green', 'Purple', 'Orange'],
+                datasets: [{
+                    label: '# of Votes',
+                    data: [12, 19, 3, 5, 2, 3],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
