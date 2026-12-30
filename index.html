@@ -9,7 +9,7 @@
 </head>
 
 <body>
-
+    <!-- Tambahkan id="nav-right" dan tombol toggle di dalam .navbar -->
     <div class="navbar">
         <div class="nav-left">
             <div class="nav-left-logo">
@@ -19,7 +19,21 @@
                 <h1>UKM TECHCODE</h1>
             </div>
         </div>
-        <div class="nav-right">
+
+        <!-- Tombol Show / Hide untuk layar non-desktop -->
+        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navRight"
+            aria-label="Buka menu navigasi">
+            <svg class="hamburger-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                <path class="line line-top" d="M4 6h16" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" />
+                <path class="line line-mid" d="M4 12h16" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" />
+                <path class="line line-bot" d="M4 18h16" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" />
+            </svg>
+        </button>
+
+        <div class="nav-right" id="navRight">
             <ul>
                 <li><a href="#">Home</a></li>
                 <li><a href="#">About</a></li>
@@ -28,6 +42,9 @@
         </div>
     </div>
     <div class="container">
+        <div class="content-title">
+            <h2>GRAFIK ANGGOTA DAN KEUANGAN</h2>
+        </div>
         <div class="chart">
             <div class="chart-left">
                 <canvas id="myChart1"></canvas>
@@ -127,14 +144,16 @@
         new Chart(ctx, {
             type: 'line',
             data: {
-                labels: ['Red', 'Blue', 'Yellow', 'Green', 'Purple', 'Orange'],
+                labels: ['Laki-Laki', 'Perempuan', 'Aktif', 'Nonaktif', 'Dikeluarkan', 'Anggota Kehormatan'],
                 datasets: [{
-                    label: '# of Votes',
-                    data: [12, 19, 3, 5, 2, 3],
+                    label: 'Jumlah Anggota',
+                    data: [30, 40, 58, 6, 4, 10],
                     borderWidth: 1
                 }]
             },
             options: {
+                responsive: true,
+                maintainAspectRatio: true,
                 scales: {
                     y: {
                         beginAtZero: true
@@ -146,22 +165,34 @@
         const cty = document.getElementById('myChart2');
 
         new Chart(cty, {
-            type: 'bubble',
+            type: 'bar',
             data: {
-                labels: ['Red', 'Blue', 'Yellow', 'Green', 'Purple', 'Orange'],
+                labels: ['Masuk', 'Keluar', 'Kas Tersedia', 'Jumlah Aset', 'Hutang Anggota'],
                 datasets: [{
-                    label: '# of Votes',
-                    data: [12, 19, 3, 5, 2, 3],
+                    label: 'Keuangan',
+                    data: [1200000, 200000, 100000, 10, 300000],
                     borderWidth: 1
                 }]
             },
             options: {
+                responsive: true,
+                maintainAspectRatio: true,
                 scales: {
                     y: {
                         beginAtZero: true
                     }
                 }
             }
+        });
+
+        // kode show dan hidden menu navigasi
+        const navToggle = document.getElementById('navToggle');
+        const navRight = document.getElementById('navRight');
+
+        navToggle.addEventListener('click', () => {
+            const isOpen = navRight.classList.toggle('is-open');
+            navToggle.setAttribute('aria-expanded', String(isOpen));
+            navToggle.setAttribute('aria-label', isOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi');
         });
     </script>
 </body>

@@ -1,14 +1,24 @@
+/* Mencegah padding menambah lebar elemen */
+* {
+    box-sizing: border-box;
+}
+
+/* end - Mencegah padding menambah lebar elemen */
+
 body {
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 0;
     background-color: #f9f9f9;
 }
+
 .container {
-    width: 80%;
+    width: 90%;
+    max-width: 1200px;
     margin: 0 auto;
     padding: 20px;
 }
+
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -16,26 +26,32 @@ body {
     padding: 10px 20px;
     background-color: #263238;
     color: #fff;
-    /* position: sticky; */
+    position: sticky;
     top: 0;
+    flex-wrap: wrap;
 }
-.nav-left-logo img{
+
+.nav-left-logo img {
     width: 80px;
-    height: 80px;   
+    height: 80px;
     font-size: 24px;
     font-weight: bold;
     padding-left: 5px;
     padding-right: 10px;
+    object-fit: contain;/* Pastikan logo tidak terdistorsi */
 }
 
-.nav-left{
+.nav-left {
     display: flex;
     justify-content: space-between;
+    align-items: center;
 }
 
-.nav-right ul{
+.nav-right ul {
     display: flex;
     list-style: none;
+    padding: 0;
+    margin: 0;
 }
 
 .nav-right ul li a {
@@ -43,19 +59,63 @@ body {
     text-decoration: none;
     margin: 0 10px;
 }
+
+/* Sembunyikan tombol toggle di desktop */
+.nav-toggle {
+    display: none; /* Sembunyikan tombol secara default (di layar desktop); diaktifkan lewat media query */
+    align-items: center; /* Pusatkan ikon SVG secara vertikal saat display flex/inline-flex aktif */
+    justify-content: center; /* Pusatkan ikon SVG secara horizontal saat display flex/inline-flex aktif */
+    width: 42px; /* Lebar tombol agar area sentuh nyaman di layar sentuh */
+    height: 42px; /* Tinggi tombol disamakan dengan lebar agar berbentuk kotak proporsional */
+    padding: 0; /* Hapus padding bawaan button agar SVG tidak terdorong/terpotong */
+    background-color: #37474f; /* Warna latar abu-abu kebiruan yang selaras dengan navbar */
+    color: #fff; /* Warna teks/ikon (dipakai oleh stroke="currentColor" pada SVG) */
+    border: 1px solid rgba(255, 255, 255, 0.25); /* Garis tepi tipis semi-transparan */
+    border-radius: 6px; /* Sudut tombol membulat */
+    cursor: pointer; /* Ubah kursor menjadi tangan saat diarahkan ke tombol */
+}
+
+.nav-toggle:hover { /* State saat kursor berada di atas tombol */
+    background-color: #455a64; /* Gelapkan/terangkan sedikit latar sebagai feedback hover */
+}
+
+.hamburger-icon .line { /* Menargetkan tiap garis (.line) di dalam SVG .hamburger-icon */
+    transform-origin: center; /* Titik pusat rotasi/translasi di tengah garis agar animasi X presisi */
+    transition: transform 0.25s ease, opacity 0.2s ease; /* Animasi halus untuk pergerakan dan transparansi */
+}
+
+/* Saat aria-expanded="true", garis berubah menjadi X */
+.nav-toggle[aria-expanded="true"] .line-top { /* Garis atas saat menu terbuka */
+    transform: translateY(6px) rotate(45deg); /* Turunkan 6px ke tengah lalu putar 45 derajat */
+}
+
+.nav-toggle[aria-expanded="true"] .line-mid { /* Garis tengah saat menu terbuka */
+    opacity: 0; /* Sembunyikan garis tengah agar tidak menumpuk dengan tanda X */
+}
+
+.nav-toggle[aria-expanded="true"] .line-bot { /* Garis bawah saat menu terbuka */
+    transform: translateY(-6px) rotate(-45deg); /* Naikkan 6px ke tengah lalu putar -45 derajat */
+}
+/* End- Sembunyikan tombol toggle di desktop*/
+
 .chart {
     display: flex;
     justify-content: space-between;
     margin-bottom: 20px;
+    gap: 20px;
+    flex-wrap: wrap;
 }
-.chart-left, .chart-right {
-    width: 45%;
-    height: 400px;
+
+.chart-left,
+.chart-right {
+    width: 48%;
+    min-height: 300px;
     background-color: #fff;
     padding: 20px;
     border-radius: 8px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
+
 .content-title {
     font-size: 20px;
     font-weight: bold;
@@ -67,28 +127,32 @@ body {
     width: 100%;
     height: auto;
     margin-bottom: 20px;
-    align-items: center;
+    display: block;
 }
+
 .content-body p {
     font-size: 16px;
     line-height: 1.5;
     margin-bottom: 20px;
-    text-align: justify;
+    text-align: justify; /* Membuat teks rata kiri-kanan agar lebih rapi */
 }
 
-.box-content{
+.box-content {
     width: 100%;
     height: auto;
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: wrap; /* Membuat box menjadi fleksibel dan bisa membungkus ke baris baru jika ruang tidak cukup */
     gap: 20px;
+    justify-content: space-between; /* space-between agar box tersebar merata di baris */
 }
-.box{
-    width: 30%;
+
+.box {
+    flex: 1 1 30%;
     padding: 20px;
     background-color: #fff;
-    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.1); /* Tambahkan bayangan untuk efek kedalaman */
     text-align: justify;
+    border-radius: 8px;
 }
 
 .box h4 {
@@ -103,4 +167,109 @@ body {
     background-color: #263238;
     color: #fff;
     margin-top: 20px;
+}
+
+/* MEDIA QUERIES UNTUK TABLET & NON-DESKTOP (Layar <= 992px) */
+@media (max-width: 992px) {
+    .container {
+        width: 90%;
+    }
+
+    /* Tampilkan tombol Show/Hide dan susun navbar rapi */
+    .navbar {
+        gap: 12px; /* Tambahkan jarak antar elemen di navbar agar tidak terlalu rapat */
+    }
+
+    .nav-toggle {
+        display: inline-block; /* Tampilkan tombol Show/Hide di layar non-desktop */
+    }
+
+    /* Default hidden di layar non-desktop */
+    .nav-right {
+        display: none;
+        width: 100%;
+        padding-top: 8px;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    /* TAMPILKAN MENU SAAT TOMBOL DIKLIK */
+    .nav-right.is-open {
+        display: block; /* Tampilkan menu saat tombol Show/Hide diklik */
+    }
+
+    .nav-right ul {
+        flex-direction: column;
+        gap: 8px; /* Jarak antar item menu saat vertikal */
+    }
+
+    .nav-right ul li a {
+        display: block; /* Buat link menu memenuhi lebar kontainer agar mudah diklik di layar sentuh */
+        padding: 8px 10px;
+        margin: 0;
+        border-radius: 4px;
+    }
+
+    .nav-right ul li a:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Chart menjadi 1 kolom (atas-bawah) */
+    .chart-left,
+    .chart-right {
+        width: 100%;
+        min-height: 250px; /* Sesuaikan tinggi chart agar proporsional di layar lebih kecil */
+    }
+
+    /* Box menjadi 2 kolom */
+    .box {
+        flex: 1 1 45%; /* Setiap box mengambil 45% lebar kontainer agar muat 2 kolom dengan jarak */
+    }
+}
+/* END-MEDIA QUERIES UNTUK TABLET & NON-DESKTOP (Layar <= 992px) */
+
+/* MEDIA QUERIES UNTUK TAMPILAN HP (Layar <= 600px) */
+@media (max-width: 600px) {
+    .container {
+        width: 95%;
+        padding: 15px;
+    }
+
+    .navbar {
+        padding: 12px 15px;
+    }
+
+    .nav-left-logo img {
+        width: 50px;
+        height: 50px;
+        padding: 0 8px 0 0;
+    }
+
+    .nav-left-title h1 {
+        font-size: 18px;
+        margin: 0;
+    }
+
+    .nav-right ul {
+        text-align: center;
+    }
+
+    /* Ukuran teks konten sedikit diperkecil agar nyaman dibaca di HP */
+    .content-title {
+        font-size: 18px;
+    }
+
+    .content-body p {
+        font-size: 14px;
+    }
+
+    /* Box menjadi 1 kolom penuh */
+    .box {
+        flex: 1 1 100%;
+    }
+
+    .chart-left,
+    .chart-right {
+        padding: 10px;
+    } 
+/* MEDIA QUERIES UNTUK TAMPILAN HP (Layar <= 600px) */
 }
